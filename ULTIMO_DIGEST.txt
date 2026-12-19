@@ -1,7 +1,4 @@
 ATUALIZAR-EVIDENCIAS | data da coleta: 2026-12-19 | fonte: PubMed (NCBI)
 Regras: classificar cada item por nível de evidência, NÃO alterar conduta clínica sem revisão humana, citar PMID, registrar no CHANGELOG.
 
-## Fisioterapia esportiva
-- PMID 43203399 | Sports medicine - open (2026) | Journal Article, Systematic Review
-  Título: Progression of Functional and Psychological Outcomes in Athletes with Acute Ankle Injuries Undergoing Non-surgical Rehabilitation: A Systematic Review.
-  Resumo: Acute ankle injuries are among the most common sports injuries and are associated with substantial time loss and a high risk of recurrence. Understanding recovery trajectories is essential for optimizing rehabilitation and return to play (RTP) decisions. To systematically review the literature of the temporal progression of functional and psychological outcomes in athletes with acute ankle injuries managed conservatively, with the aims of (1) identifying commonly measured outcomes, (2) synthesizing evidence on return to play following acute ankle injuries, and (3) highlighting gaps in comprehensive outcome tracking during rehabilitation. Systematic review. Embase, MEDLINE, PsycINFO, SPORTDiscus, and Web of Science, searched up to September 2025. Studies including athletes (≥ 18 years) treated conservatively for acute ankle injuries were eligible if they reported longitudinal functional o
+Nenhum artigo novo no período.
