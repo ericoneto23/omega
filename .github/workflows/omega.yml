@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
 
       - name: Rodar busca no PubMed
-        run: python3 omega_runner.py --dias 2
+        run: python3 omega_runner.py --dias 30
 
       - name: Organizar digests
         run: |
