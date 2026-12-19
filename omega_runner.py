@@ -53,7 +53,7 @@ def chamar(endpoint, **params):
 def buscar_ids(consulta, dias):
     termo = f"({consulta}) AND {FILTRO}"
     txt = chamar("esearch.fcgi", db="pubmed", term=termo, retmax=MAX_POR_TEMA,
-                 datetype="pdat", reldate=dias, sort="date", retmode="xml")
+                 datetype="edat", reldate=dias, sort="date", retmode="xml")
     if not txt:
         return []
     return [e.text for e in ET.fromstring(txt).findall(".//Id")]
