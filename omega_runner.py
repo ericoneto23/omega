@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-omega_runner.py - Busca diária de evidências (PubMed) para alimentar a IA de treino.
+omega_runner.py v1.1 - Busca diária de evidências (PubMed) para alimentar a IA de treino.
+Perfil-alvo: adultos jovens/meia-idade, corrida, força, calistenia e lutas.
 
 Roda FORA do chat (PC, VPS, Termux, GitHub Actions). Só usa a biblioteca padrão.
 Saída: digest_YYYY-MM-DD.txt  -> você cola no Gemini com o comando "ATUALIZAR-EVIDENCIAS".
@@ -22,20 +23,33 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
-MAX_POR_TEMA = 5
+MAX_POR_TEMA = 4
 
-# Edite/adicione temas. Filtros de qualidade: revisões sistemáticas, meta-análises e ensaios clínicos.
+# Edite/adicione temas. Filtro de qualidade: revisões sistemáticas, meta-análises, ensaios e diretrizes.
 FILTRO = '(systematic review[pt] OR meta-analysis[pt] OR randomized controlled trial[pt] OR guideline[pt])'
+
+# Populações/assuntos fora do perfil: removidos na própria busca (título) e de novo no Python.
+EXCLUIR_TERMOS = [
+    "stroke", "sarcopenia", "sarcopenic", "elderly", "older adults", "older people",
+    "covid-19", "post-covid", "tuberculosis", "cancer", "dementia", "parkinson",
+    "multiple sclerosis", "cerebral palsy", "heart failure", "chronic kidney",
+    "tai chi", "acupuncture", "acupoint", "massage", "spinal cord", "children",
+]
+EXCLUIR = "(" + " OR ".join(f'"{t}"[ti]' for t in EXCLUIR_TERMOS) + ")"
+
 TEMAS = {
-    "Treino de força e hipertrofia": 'resistance training AND (hypertrophy OR strength)',
-    "Corrida de rua e endurance": 'running AND (endurance OR marathon OR half-marathon)',
-    "Calistenia": 'calisthenics OR bodyweight training',
-    "Lutas (MMA/jiu-jitsu/judô)": '(jiu-jitsu OR judo OR mixed martial arts) AND (performance OR injury)',
-    "Nutrição esportiva e suplementação": 'sports nutrition AND (supplementation OR protein OR creatine)',
-    "Nutrologia / metabolismo": 'obesity AND (diet OR metabolism) AND exercise',
-    "Fisioterapia esportiva": 'sports injury AND (rehabilitation OR prevention)',
-    "Diástase abdominal / saúde da mulher": 'diastasis recti AND exercise',
-    "Interpretação de exames em atletas": 'athletes AND (blood biomarkers OR laboratory reference)',
+    "Força e hipertrofia": '(resistance training[tiab] OR strength training[tiab]) AND (hypertrophy[tiab] OR maximal strength[tiab] OR 1RM[tiab] OR training volume[tiab])',
+    "Corrida (treino, desempenho, lesão)": '(running[ti] OR runners[ti] OR marathon[ti] OR half-marathon[ti]) AND (training[tiab] OR performance[tiab] OR injury[tiab] OR load[tiab])',
+    "Treino concorrente / híbrido": '(concurrent training[tiab] OR hybrid training[tiab] OR strength and endurance[tiab])',
+    "Calistenia": '(calisthenics[tiab] OR bodyweight training[tiab] OR push-up[tiab] OR pull-up[tiab])',
+    "Lutas (jiu-jitsu, judô, MMA)": '(jiu-jitsu[tiab] OR judo[tiab] OR mixed martial arts[tiab] OR grappling[tiab] OR combat sport*[tiab]) AND (performance[tiab] OR injury[tiab] OR training[tiab] OR weight cut*[tiab])',
+    "Carga de treino e recuperação": '(training load[tiab] OR session RPE[tiab] OR overtraining[tiab] OR recovery[tiab]) AND athletes[tiab]',
+    "Nutrição esportiva": '(creatine[tiab] OR protein intake[tiab] OR caffeine[tiab] OR carbohydrate intake[tiab] OR hydration[tiab]) AND (athletes[tiab] OR exercise performance[tiab] OR resistance training[tiab])',
+    "Composição corporal e déficit calórico": '(energy deficit[tiab] OR weight loss[tiab] OR body composition[tiab]) AND (resistance training[tiab] OR athletes[tiab])',
+    "Calor e hidratação no exercício": 'exercise[tiab] AND (heat[tiab] OR hydration[tiab]) AND (athletes[tiab] OR runners[tiab])',
+    "Fisioterapia esportiva": '(sports injury[tiab] OR return to sport[tiab] OR tendinopathy[tiab] OR hamstring[tiab] OR ACL[tiab]) AND (rehabilitation[tiab] OR prevention[tiab])',
+    "Diástase abdominal / pós-parto": 'diastasis recti[tiab] AND (exercise[tiab] OR training[tiab] OR postpartum[tiab])',
+    "Exames em atletas": 'athletes[tiab] AND (ferritin[tiab] OR iron deficiency[tiab] OR vitamin D[tiab] OR creatine kinase[tiab] OR testosterone[tiab] OR cortisol[tiab])',
 }
 
 
@@ -51,7 +65,7 @@ def chamar(endpoint, **params):
 
 
 def buscar_ids(consulta, dias):
-    termo = f"({consulta}) AND {FILTRO}"
+    termo = f"(({consulta}) AND {FILTRO}) NOT {EXCLUIR}"
     txt = chamar("esearch.fcgi", db="pubmed", term=termo, retmax=MAX_POR_TEMA,
                  datetype="edat", reldate=dias, sort="date", retmode="xml")
     if not txt:
@@ -72,7 +86,7 @@ def detalhes(ids):
         tipos = [t.text for t in art.findall(".//PublicationType")]
         resumo = " ".join("".join(a.itertext()) for a in art.findall(".//AbstractText"))
         out.append(dict(pmid=pmid, titulo=titulo, revista=revista, ano=ano,
-                        tipos=", ".join(tipos), resumo=resumo[:900]))
+                        tipos=", ".join(tipos), resumo=resumo[:700]))
     return out
 
 
@@ -97,7 +111,8 @@ def main():
         ids = [i for i in ids if not db.execute("SELECT 1 FROM artigos WHERE pmid=?", (i,)).fetchone()]
         if not ids:
             continue
-        itens = detalhes(ids)
+        itens = [a for a in detalhes(ids)
+                 if not any(t in a['titulo'].lower() for t in EXCLUIR_TERMOS)]
         time.sleep(0.4)
         linhas.append(f"## {tema}")
         for a in itens:
