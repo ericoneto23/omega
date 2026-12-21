@@ -1,12 +1,4 @@
-ATUALIZAR-EVIDENCIAS | data da coleta: 2026-12-20 | fonte: PubMed (NCBI)
+ATUALIZAR-EVIDENCIAS | data da coleta: 2026-12-21 | fonte: PubMed (NCBI)
 Regras: classificar cada item por nível de evidência, NÃO alterar conduta clínica sem revisão humana, citar PMID, registrar no CHANGELOG.
 
-## Corrida (treino, desempenho, lesão)
-- PMID 43209256 | Journal of the International Society of Sports Nutrition (2026) | Journal Article, Randomized Controlled Trial
-  Título: Effects of higher-carbohydrate feeding on high-speed running and sprint output during a pre-season training microcycle in professional male footballers: a single-blind, placebo-controlled, randomized crossover trial.
-  Resumo: Carbohydrate availability is considered important for high-intensity football performance, yet professional players often report intakes below current sport nutrition recommendations. We examined whether adding carbohydrate energy on training days altered external training output, neuromuscular function and perceptual responses. Seventeen professional male outfield players (age 25.3 ± 3.2 years, height 186.1 ± 7.6 cm, body mass 83.7 ± 7.9 kg) were enrolled in a single-blind, placebo-controlled, randomized crossover trial across two consecutive pre-season training periods (9 and 7 days) without washout; 15 completed both periods. Both conditions prescribed a food-based diet targeting 4 g carb
-
-## Fisioterapia esportiva
-- PMID 43216079 | Sports medicine - open (2026) | Journal Article, Systematic Review
-  Título: Sex Differences in Trunk Kinematics During Landing: Implications for Biomechanical Pathways Linked to Non-contact ACL Injury Risk: A Systematic Review.
-  Resumo: Non-contact anterior cruciate ligament (ACL) injuries are common in sports involving jumping, cutting and rapid deceleration. Females sustain a higher incidence of non-contact ACL injury than males, and sex-related differences in trunk and lower-limb biomechanics during landing may contribute to biomechanical loading patterns linked to ACL injury mechanisms. To synthesize evidence on sex differences in trunk kinematics during landing tasks and to assess their relevance to biomechanical factors commonly associated with non-contact ACL injury risk. Following the PRISMA guidelines (PROSPERO: CRD420251269850), a systematic search was conducted in PubMed, Scopus, Web of Science Core Collection an
+Nenhum artigo novo no período.
