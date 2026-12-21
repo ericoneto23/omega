@@ -1,4 +1,7 @@
 ATUALIZAR-EVIDENCIAS | data da coleta: 2026-12-21 | fonte: PubMed (NCBI)
 Regras: classificar cada item por nível de evidência, NÃO alterar conduta clínica sem revisão humana, citar PMID, registrar no CHANGELOG.
 
-Nenhum artigo novo no período.
+## Fisioterapia esportiva
+- PMID 43218439 | BMC musculoskeletal disorders (2026) | Journal Article, Systematic Review
+  Título: Return-to-play rate and time to return to play after anterior cruciate ligament reconstruction in professional football players: a systematic review and meta-analysis.
+  Resumo: Anterior cruciate ligament injury represents a significant challenge in professional football, frequently leading to prolonged rehabilitation and uncertainty regarding players' return to play performance. Although a majority of players ultimately resume competition following ACL reconstruction, existing studies report considerable variability in return-to-play rates and time required to return. Accordingly, this systematic review and meta-analysis synthesizes current evidence on return-to-play outcomes after ACL reconstruction by distinguishing return to training from return to official match play and exploring differences according to treatment modality and sex. We systematically searched f
