@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-omega_runner.py v1.1 - Busca diária de evidências (PubMed) para alimentar a IA de treino.
+omega_runner.py v1.2 - Busca diária de evidências (PubMed) para alimentar a IA de treino.
 Perfil-alvo: adultos jovens/meia-idade, corrida, força, calistenia e lutas.
 
 Roda FORA do chat (PC, VPS, Termux, GitHub Actions). Só usa a biblioteca padrão.
@@ -73,6 +73,26 @@ def buscar_ids(consulta, dias):
     return [e.text for e in ET.fromstring(txt).findall(".//Id")]
 
 
+def resumir(art):
+    """Resumo que SEMPRE preserva Resultados e Conclusões (onde estão os números)."""
+    partes = [(a.get("Label") or "", " ".join("".join(a.itertext()).split()))
+              for a in art.findall(".//AbstractText")]
+    if not partes:
+        return ""
+    if len(partes) == 1 and not partes[0][0]:
+        t = partes[0][1]
+        return t if len(t) <= 1000 else t[:300] + " [...] " + t[-650:]
+    limites = {"BACKGROUND": 150, "OBJECTIVE": 150, "OBJECTIVES": 150, "AIM": 150, "AIMS": 150,
+               "METHODS": 250, "METHOD": 250, "DESIGN": 250,
+               "RESULTS": 650, "RESULT": 650, "FINDINGS": 650,
+               "CONCLUSIONS": 350, "CONCLUSION": 350}
+    out = []
+    for rot, txt in partes:
+        lim = limites.get(rot.upper(), 200)
+        out.append(f"[{rot or 'TEXTO'}] " + (txt if len(txt) <= lim else txt[:lim] + " [...]"))
+    return " ".join(out)
+
+
 def detalhes(ids):
     txt = chamar("efetch.fcgi", db="pubmed", id=",".join(ids), retmode="xml")
     out = []
@@ -84,9 +104,9 @@ def detalhes(ids):
         revista = art.findtext(".//Journal/Title") or ""
         ano = art.findtext(".//PubDate/Year") or ""
         tipos = [t.text for t in art.findall(".//PublicationType")]
-        resumo = " ".join("".join(a.itertext()) for a in art.findall(".//AbstractText"))
+        resumo = resumir(art)
         out.append(dict(pmid=pmid, titulo=titulo, revista=revista, ano=ano,
-                        tipos=", ".join(tipos), resumo=resumo[:700]))
+                        tipos=", ".join(tipos), resumo=resumo))
     return out
 
 
