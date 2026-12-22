@@ -1,0 +1,38 @@
+name: omega-dossie
+
+on:
+  workflow_dispatch:
+    inputs:
+      pmids:
+        description: "PMIDs separados por espaço ou vírgula (máximo 15)"
+        required: true
+        default: "43197362 43194899 43174990 43200296 43201129 43174889"
+
+permissions:
+  contents: write
+
+jobs:
+  dossie:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gerar dossiê
+        env:
+          PMIDS: ${{ inputs.pmids }}
+        run: python3 omega_dossie.py "$PMIDS"
+
+      - name: Salvar resultado no repositório
+        run: |
+          git config user.name "omega-bot"
+          git config user.email "omega-bot@users.noreply.github.com"
+          git add DOSSIE_ULTIMO.txt dossies/
+          git diff --cached --quiet || git commit -m "Dossie $(date -u +%F)"
+          git pull --rebase
+          git push
