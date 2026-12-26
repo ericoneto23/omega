@@ -1,0 +1,4 @@
+ATUALIZAR-EVIDENCIAS | data da coleta: 2026-12-26 | fonte: PubMed (NCBI)
+Regras: classificar cada item por nível de evidência, NÃO alterar conduta clínica sem revisão humana, citar PMID, registrar no CHANGELOG.
+
+Nenhum artigo novo no período.
