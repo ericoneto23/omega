@@ -1,7 +1,4 @@
-ATUALIZAR-EVIDENCIAS | data da coleta: 2026-12-30 | fonte: PubMed (NCBI)
+ATUALIZAR-EVIDENCIAS | data da coleta: 2026-12-31 | fonte: PubMed (NCBI)
 Regras: classificar cada item por nível de evidência, NÃO alterar conduta clínica sem revisão humana, citar PMID, registrar no CHANGELOG.
 
-## Carga de treino e recuperação
-- PMID 43251711 | Journal of the International Society of Sports Nutrition (2026) | Journal Article, Systematic Review, Meta-Analysis, Review
-  Título: Effects of whey protein compared with other protein sources on body composition in physically active adults: a systematic review and meta-analysis.
-  Resumo: [BACKGROUND] Among protein sources, whey protein (WP) is well-known to boost athletes' performance and recovery. However, its effects compared with other protein t [...] [METHODS] Three major electronic databases (MEDLINE (PubMed), Web of Science, and Scopus) were searched for eligible interventional studies up to August 2025, using search queries constructed from relevant keywords and their synonyms. Following screening and r [...] [RESULTS] The database screening led to the identification of 18 eligible studies. The results indicated that in comparison with other protein sources, WP had no significant effects on weight (WMD = -0.55, 95% CI: -1.32, 0.21), body mass index (BMI) (WMD = 0.31, 95% CI: -0.57, 1.19), fat mass (WMD = -0.32, 95% CI: -1.07, 0.43), fat mass percentage (WMD = -0.12, 95% CI: -0.65, 0.42), and fat-free mass (WMD = 0.51, 95% CI: -0.24, 1.27). [CONCLUSIONS] Whey protein supplementation may not improve body composition differently in physically active adults compared with other protein sources. However, further intervention studies in well-defined athletic populations are needed to draw more robust conclusions.
+Nenhum artigo novo no período.
